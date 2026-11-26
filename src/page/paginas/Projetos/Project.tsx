@@ -72,9 +72,9 @@ export default function Projetos() {
               height: "100%",
               overflow: "hidden",
               borderRadius: 5,
-              background: "rgba(7, 13, 28, 0.88)",
-              border: "1px solid rgba(93, 145, 255, 0.12)",
-              boxShadow: "0 16px 40px rgba(2, 8, 24, 0.32)",
+              background: "var(--card-bg)",
+              border: "1px solid var(--card-border)",
+              boxShadow: "var(--card-shadow)",
             }}
           >
             <Box
@@ -101,9 +101,9 @@ export default function Projetos() {
                       label={tech.name}
                       sx={{
                         height: 28,
-                        color: "#cddcff",
-                        bgcolor: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(93, 145, 255, 0.08)",
+                        color: "var(--text-main)",
+                        bgcolor: "var(--chip-bg)",
+                        border: "1px solid var(--card-border)",
                         "& .MuiChip-icon": { color: tech.tema || "var(--brand)", fontSize: 16 },
                       }}
                     />
