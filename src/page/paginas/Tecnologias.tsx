@@ -29,7 +29,7 @@ export default function Tecnologias() {
         borderRadius: 6,
         px: { xs: 2, md: 3 },
         py: { xs: 2.5, md: 3 },
-        boxShadow: "0 20px 60px rgba(3, 10, 30, 0.3)",
+        boxShadow: "var(--card-shadow)",
       }}
     >
       <Box
@@ -70,7 +70,7 @@ export default function Tecnologias() {
       </Box>
 
       <Box>
-        <Typography sx={{ color: "#dce6ff", fontWeight: 700, mb: 1.1, fontSize: "0.95rem" }}>
+        <Typography sx={{ color: "var(--text-main)", fontWeight: 700, mb: 1.1, fontSize: "0.95rem" }}>
           {t("tecnologias.current")}
         </Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
@@ -85,9 +85,9 @@ export default function Tecnologias() {
                 sx={{
                   height: 38,
                   borderRadius: "999px",
-                  color: "#dbe7ff",
-                  bgcolor: "rgba(8, 14, 28, 0.82)",
-                  border: "1px solid rgba(93, 145, 255, 0.12)",
+                  color: "var(--text-main)",
+                  bgcolor: "var(--chip-bg)",
+                  border: "1px solid var(--card-border)",
                   "& .MuiChip-icon": {
                     color: tech.tema || "var(--brand)",
                   },

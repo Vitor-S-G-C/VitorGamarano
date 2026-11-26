@@ -13,10 +13,22 @@
     "en": "Juiz de Fora, Minas Gerais"
   },
   "resumoProfissional": {
-    "pt": "Programador Júnior com experiência profissional em manutenção e evolução de sistemas corporativos utilizando C#, ASP.NET Framework 4.5.2 e SQL Server. Experiência no desenvolvimento de novas funcionalidades, correção de bugs e modernização de interfaces. Possui projetos próprios utilizando ASP.NET Core 8, React, TypeScript, Python e Docker. Cursando Engenharia de Software e em constante evolução técnica.",
-    "en": "Junior developer with professional experience in maintaining and evolving corporate systems using C#, ASP.NET Framework 4.5.2 and SQL Server. Experience developing new features, fixing bugs and modernizing interfaces. Own projects built with ASP.NET Core 8, React, TypeScript, Python and Docker. Studying Software Engineering and constantly improving technically."
+    "pt": "Programador Júnior com experiência em manutenção e evolução de sistemas corporativos com C#, ASP.NET Framework 4.5.2 e SQL Server, além do desenvolvimento de soluções internas com .NET 10, Vue.js e PostgreSQL. Atua também em rotinas administrativas, gestão documental e identificação de melhorias operacionais. Possui projetos próprios com ASP.NET Core 8, React, TypeScript, Python e Docker. Cursando Engenharia de Software.",
+    "en": "Junior developer with experience maintaining and evolving corporate systems using C#, ASP.NET Framework 4.5.2 and SQL Server, as well as developing internal solutions with .NET 10, Vue.js and PostgreSQL. Also works with administrative routines, document management and operational improvements. Own projects built with ASP.NET Core 8, React, TypeScript, Python and Docker. Studying Software Engineering."
   },
   "experienciasProfissionais": [
+    {
+      "empresa": "PROCON Juiz de Fora",
+      "titulo": {
+        "pt": "Estagiário Administrativo e de Desenvolvimento de Sistemas",
+        "en": "Administrative and Systems Development Intern"
+      },
+      "periodo": "14/08/2026 - Atual",
+      "descricao": {
+        "pt": "Atuação nas rotinas administrativas do setor, com atendimento ao público, organização e gestão de documentos físicos, arquivamento e acompanhamento de processos. Participação no desenvolvimento de sistema interno para rastreamento de documentos e processos, utilizando .NET 10, Vue.js, JavaScript e PostgreSQL. Identificação de necessidades operacionais, implementação de melhorias nos fluxos de trabalho e realização de testes de endpoints, carga e desempenho com Bruno e Apache JMeter.",
+        "en": "Work in the department's administrative routines, including public service, organization and management of physical documents, filing and case tracking. Participation in the development of an internal system for tracking documents and cases using .NET 10, Vue.js, JavaScript and PostgreSQL. Identification of operational needs, implementation of workflow improvements, and endpoint, load and performance testing with Bruno and Apache JMeter."
+      }
+    },
     {
       "empresa": "AltPermuta",
       "titulo": {
@@ -54,9 +66,10 @@
   "habilidadesTecnicas": {
     "backend": ["C#", "ASP.NET Framework", "ASP.NET Core", "APIs REST", "SQL Server", "MongoDB", "RabbitMQ"],
     "frontend": ["JavaScript", "TypeScript", "React", "Bootstrap", "Tailwind", "HTML", "CSS"],
-    "ferramentas": ["Git", "GitHub", "Docker"],
+    "ferramentas": ["Git", "GitHub", "Docker", "Visual Studio", "Bruno", "VS Code", "Apache JMeter"],
     "sistemasOperacionais": ["Windows", "Linux (WSL)"],
-    "softSkills": ["Trabalho em equipe", "Comunicação", "Proatividade", "Resolução de problemas"],
+    "softSkills": ["Trabalho em equipe", "Comunicação", "Proatividade", "Resolução de problemas", "Adaptabilidade"],
+    "testes": ["Testes de carga", "Testes de desempenho", "Validação de endpoints"],
     "conceitos": ["SOLID", "POO", "Padrões de Design", "APIs REST", "Full-Stack Development"]
   },
   "idiomas": [
@@ -150,4 +163,3 @@
     }
   ]
 }
-

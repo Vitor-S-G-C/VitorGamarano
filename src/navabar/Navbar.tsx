@@ -1,307 +1,136 @@
 import { useEffect, useState } from "react";
-import type { ReactElement } from "react";
 import {
-  Drawer,
+  Box,
+  Button,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
   ListItemText,
-  Box,
-  IconButton,
   Typography,
-  styled,
-  Button,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
-import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
-import WorkOutlineRoundedIcon from "@mui/icons-material/WorkOutlineRounded";
-import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
-// import MilitaryTechRoundedIcon from "@mui/icons-material/MilitaryTechRounded";
-import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
+import CloseIcon from "@mui/icons-material/Close";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import Avatar from "../assets/Avatar.png";
 import { DownloadCurriculo } from "../componentes/DownloadCurriculo";
 import { useLanguage } from "../contexts/LanguageContext";
 
-interface NavItem {
-  key: string;
-  label: string;
-  id: string;
-  icon: ReactElement;
-}
+const navIds = ["home", "tecnologias", "projetos", "experiencia", "contato"];
 
-const drawerWidth = 280;
-const COLORS = {
-  link: "#ffffff",
-  active: "#90caf9",
-  hover: "#b0d4ff",
-  background: "#081120",
-};
-
-// Avatar estilizado
-const StyledImg = styled("img")(({ theme }) => ({
-  width: 124,
-  borderRadius: "50%",
-  border: `3px solid rgba(79, 123, 244, 0.9)`,
-  boxShadow: "0 0 0 6px rgba(79, 123, 244, 0.12)",
-  marginBottom: theme.spacing(2),
-}));
-
-export default function Sidebar() {
+export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
 
-  const navItems: NavItem[] = [
-    { key: "inicio", label: t("nav.inicio"), id: "home", icon: <HomeRoundedIcon sx={{ fontSize: 25 }} /> },
-    { key: "habilidades", label: t("nav.habilidades"), id: "tecnologias", icon: <CodeRoundedIcon sx={{ fontSize: 25 }} /> },
-    { key: "projetos", label: t("nav.projetos"), id: "projetos", icon: <FolderOpenRoundedIcon sx={{ fontSize: 25 }} /> },
-    { key: "experiencia", label: t("nav.experiencia"), id: "experiencia", icon: <WorkOutlineRoundedIcon sx={{ fontSize: 25 }} /> },
-    // { key: "certificados", label: "Certificados", id: "certificados", icon: <MilitaryTechRoundedIcon sx={{ fontSize: 25 }} /> },
-    { key: "contato", label: t("nav.contato"), id: "contato", icon: <MailOutlineRoundedIcon sx={{ fontSize: 25 }} /> },
+  const navItems = [
+    { label: t("nav.inicio"), id: "home" },
+    { label: t("nav.habilidades"), id: "tecnologias" },
+    { label: t("nav.projetos"), id: "projetos" },
+    { label: t("nav.experiencia"), id: "experiencia" },
+    { label: t("nav.contato"), id: "contato" },
   ];
-
-  const scrollToSection = (id: string) => {
-    const section =
-      document.getElementById(id) ||
-      (document.querySelector(`[id="${CSS.escape(id)}"]`) as HTMLElement | null);
-
-    if (section) {
-      const yOffset = -10;
-      const y = section.getBoundingClientRect().top + window.scrollY + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setMobileOpen(false);
-    }
-  };
 
   useEffect(() => {
     const handleScroll = () => {
-      let currentSection = "home";
-      navItems.forEach(({ id }) => {
+      let current = "home";
+      navIds.forEach((id) => {
         const section = document.getElementById(id);
-        if (section && window.scrollY >= section.offsetTop - 100) {
-          currentSection = id;
-        }
+        if (section && window.scrollY >= section.offsetTop - 140) current = id;
       });
-      setActiveSection(currentSection);
+      setActiveSection(current);
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleDrawer = () => setMobileOpen((prev) => !prev);
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setMenuOpen(false);
+  };
 
-  const drawerContent = (
+  return (
     <Box
+      component="header"
       sx={{
-        textAlign: "center",
-        background:
-          "linear-gradient(180deg, rgba(8, 17, 32, 0.96), rgba(5, 10, 21, 0.98))",
-        height: "100%",
-        p: 2,
+        position: "sticky",
+        top: 0,
+        zIndex: 1200,
+        px: { xs: 1.5, md: 3 },
+        py: 1.25,
+        background: "rgba(255, 255, 255, 0.94)",
+        backdropFilter: "blur(14px)",
+        borderBottom: "1px solid var(--panel-border)",
       }}
     >
       <Box
         sx={{
-          background: "rgba(7, 16, 34, 0.78)",
-          border: "1px solid rgba(93, 145, 255, 0.14)",
-          borderRadius: 4,
-          py: 3,
-          px: 2,
-          mb: 2,
-          boxShadow: "0 24px 50px rgba(2, 8, 24, 0.35)",
+          maxWidth: 1280,
+          mx: "auto",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 2,
         }}
       >
-        <StyledImg src={Avatar} alt="Foto de perfil de Vitor Gamarano" />
-        <Box sx={{ display: "flex", justifyContent: "center", gap: 1.5, mb: 1 }}>
-          <Button
-            variant={language === "pt" ? "contained" : "outlined"}
-            size="small"
-            onClick={() => setLanguage("pt")}
-            sx={{ textTransform: "none", minWidth: 52 }}
-          >
-            PT
-          </Button>
-          <Button
-            variant={language === "en" ? "contained" : "outlined"}
-            size="small"
-            onClick={() => setLanguage("en")}
-            sx={{ textTransform: "none", minWidth: 52 }}
-          >
-            EN
-          </Button>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, minWidth: 0 }}>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography sx={{ fontWeight: 800, color: "var(--text-main)", lineHeight: 1.1 }}>Vitor Gamarano</Typography>
+            <Typography variant="caption" sx={{ color: "var(--text-muted)", display: { xs: "none", sm: "block" } }}>{t("header.role")}</Typography>
+          </Box>
         </Box>
-        <Typography
-          variant="h5"
-          color="white"
-          fontWeight="bold"
-          sx={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
-          component="h1"
-        >
-          Vitor S.G.C
-        </Typography>
-        <Typography
-          variant="body2"
-          color="white"
-          sx={{ opacity: 0.72, mt: 0.5 }}
-          component="p"
-        >
-          {t("header.role")}
-        </Typography>
 
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
+        <Box sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 0.4 }}>
+          {navItems.map((item) => (
+            <Button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              sx={{
+                color: activeSection === item.id ? "var(--brand)" : "var(--text-muted)",
+                textTransform: "none",
+                fontWeight: activeSection === item.id ? 800 : 600,
+                borderRadius: 2,
+                px: 1.4,
+                "&:hover": { bgcolor: "#eff6ff", color: "var(--brand)" },
+              }}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </Box>
+
+        <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.8 }}>
+          <Button size="small" variant={language === "pt" ? "contained" : "outlined"} onClick={() => setLanguage("pt")}>PT</Button>
+          <Button size="small" variant={language === "en" ? "contained" : "outlined"} onClick={() => setLanguage("en")}>EN</Button>
+          <IconButton component="a" href="https://github.com/Vitor-S-G-C" target="_blank" rel="noopener noreferrer" aria-label="GitHub" sx={{ color: "var(--text-muted)" }}><FaGithub size={18} /></IconButton>
+          <IconButton component="a" href="https://www.linkedin.com/in/vitor-gamarano/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" sx={{ color: "var(--text-muted)" }}><FaLinkedin size={18} /></IconButton>
           <DownloadCurriculo />
         </Box>
 
-        <Box sx={{ display: "flex", justifyContent: "center", gap: 1.5, mt: 2.5, mb: 0.5 }}>
-          <IconButton
-            href="https://github.com/Vitor-S-G-C"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            sx={{
-              color: "#fff",
-              bgcolor: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(107, 132, 206, 0.14)",
-              "&:hover": { color: "#90caf9", bgcolor: "rgba(37, 99, 235, 0.16)" },
-            }}
-          >
-            <FaGithub size={18} />
-          </IconButton>
-          <IconButton
-            href="https://www.linkedin.com/in/vitor-gamarano/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            sx={{
-              color: "#fff",
-              bgcolor: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(107, 132, 206, 0.14)",
-              "&:hover": { color: "#90caf9", bgcolor: "rgba(37, 99, 235, 0.16)" },
-            }}
-          >
-            <FaLinkedin size={18} />
-          </IconButton>
-        </Box>
+        <IconButton aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((open) => !open)} sx={{ display: { xs: "inline-flex", lg: "none" }, color: "var(--text-main)" }}>
+          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+        </IconButton>
       </Box>
 
-      <List
-        sx={{
-          mt: 1,
-          borderRadius: 4,
-          border: "1px solid rgba(89, 126, 208, 0.1)",
-          bgcolor: "rgba(7, 14, 29, 0.65)",
-          p: 1,
-        }}
-        component="nav"
-        aria-label="Menu de navegação principal"
-      >
-        {navItems.map(({ key, id, label, icon }) => (
-          <ListItem key={key} disablePadding>
-            <ListItemButton
-              onClick={() => scrollToSection(id)}
-              aria-label={`Navegar para seção ${label}`}
-              sx={{
-                borderRadius: 3,
-                mb: 0.4,
-                px: 1.25,
-                py: 0.85,
-                justifyContent: "center",
-                backgroundColor:
-                  activeSection === id ? "rgba(21, 52, 117, 0.42)" : "transparent",
-                borderLeft:
-                  activeSection === id ? "2px solid var(--brand)" : "2px solid transparent",
-              }}
-            >
-              <Box sx={{ color: activeSection === id ? COLORS.active : "rgba(255,255,255,0.75)" }}>
-                {icon}
-              </Box>
-              <ListItemText
-                primary={label}
-                sx={{
-                  display: "none",
-                }}
-              />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-
-    </Box>
-  );
-
-  return (
-    <Box sx={{ display: "flex" }}>
-      {/* Botão de menu (mobile) */}
-      <IconButton
-        aria-label="Abrir menu de navegação"
-        onClick={toggleDrawer}
-        sx={{
-          position: "fixed",
-          top: 16,
-          left: 16,
-          zIndex: 1300,
-          display: { md: "none" },
-          backgroundColor: COLORS.background,
-          color: "#fff",
-          "&:hover": { backgroundColor: "#333" },
-        }}
-      >
-        <MenuIcon />
-      </IconButton>
-
-      {/* Sidebar fixa (desktop) */}
-      <Drawer
-        variant="permanent"
-        sx={{
-          width: drawerWidth,
-          flexShrink: 0,
-          display: { xs: "none", md: "block" },
-          "& .MuiDrawer-paper": {
-            width: drawerWidth,
-            background:
-              "linear-gradient(180deg, rgba(8, 17, 32, 0.96), rgba(5, 10, 21, 0.98))",
-            boxSizing: "border-box",
-            borderRight: "1px solid rgba(89, 126, 208, 0.14)",
-            padding: "12px",
-          },
-        }}
-        open
-      >
-        {drawerContent}
-      </Drawer>
-
-      {/* Sidebar retrátil (mobile) */}
-      <Drawer
-        variant="temporary"
-        open={mobileOpen}
-        onClose={toggleDrawer}
-        ModalProps={{ keepMounted: true }}
-        sx={{
-          display: { xs: "block", md: "none" },
-          "& .MuiDrawer-paper": {
-            width: drawerWidth,
-            background:
-              "linear-gradient(180deg, rgba(8, 17, 32, 0.96), rgba(5, 10, 21, 0.98))",
-            padding: "12px",
-          },
-        }}
-      >
-        {drawerContent}
-      </Drawer>
-
-      {/* Conteúdo principal */}
-      <Box
-        component="main"
-        sx={{
-          flexGrow: 1,
-          p: 3,
-          ml: { md: `${drawerWidth}px` },
-          mt: { xs: 6, md: 0 },
-        }}
-      />
+      {menuOpen && (
+        <Box sx={{ display: { xs: "block", lg: "none" }, maxWidth: 1280, mx: "auto", pt: 1 }}>
+          <List component="nav" aria-label="Menu de navegação principal" sx={{ bgcolor: "var(--card-bg)", border: "1px solid var(--card-border)", borderRadius: 2, p: 0.5 }}>
+            {navItems.map((item) => (
+              <ListItem key={item.id} disablePadding>
+                <ListItemButton selected={activeSection === item.id} onClick={() => scrollToSection(item.id)} sx={{ borderRadius: 1.5 }}>
+                  <ListItemText primary={item.label} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+            <Box sx={{ display: "flex", gap: 1, p: 1 }}>
+              <Button size="small" variant={language === "pt" ? "contained" : "outlined"} onClick={() => setLanguage("pt")}>PT</Button>
+              <Button size="small" variant={language === "en" ? "contained" : "outlined"} onClick={() => setLanguage("en")}>EN</Button>
+              <DownloadCurriculo />
+            </Box>
+          </List>
+        </Box>
+      )}
     </Box>
   );
 }

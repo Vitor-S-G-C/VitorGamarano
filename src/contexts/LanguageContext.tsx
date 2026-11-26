@@ -26,7 +26,9 @@ const translations: Record<Language, Record<string, any>> = {
       greeting: "Oi, eu sou",
       title: "Desenvolvedor Back-end & Full Stack",
       description:
-        "Sou programador júnior com experiência em ASP.NET Core, C#, SQL Server e APIs. No frontend, trabalho com React, TypeScript, Bootstrap e Tailwind. Aplicador de SOLID, POO e padrões de design, participante de hackathons e apaixonado por construir soluções robustas e escaláveis.",
+        "Programador júnior focado em backend e desenvolvimento full stack, com experiência em .NET, C#, SQL Server, APIs e React. Construo soluções objetivas, organizadas e voltadas a resultados.",
+      adminHighlight:
+        "Também tenho experiência com rotinas administrativas, gestão de processos, atendimento e organização documental.",
       buttonProjects: "Ver Projetos",
       buttonContact: "Entre em Contato",
     },
@@ -97,7 +99,9 @@ const translations: Record<Language, Record<string, any>> = {
       greeting: "Hi, I am",
       title: "Back-end Developer & Full Stack",
       description:
-        "I am a junior developer with experience in ASP.NET Core, C#, SQL Server and APIs. On the frontend, I work with React, TypeScript, Bootstrap and Tailwind. I apply SOLID, OOP and design patterns, participate in hackathons, and love building robust and scalable solutions.",
+        "Junior developer focused on backend and full-stack development, with experience in .NET, C#, SQL Server, APIs and React. I build objective, organized and results-driven solutions.",
+      adminHighlight:
+        "I also have experience with administrative routines, process management, customer service and document organization.",
       buttonProjects: "See Projects",
       buttonContact: "Contact Me",
     },

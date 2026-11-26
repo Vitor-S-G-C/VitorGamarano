@@ -15,7 +15,7 @@ export default function RedesSociais() {
       href: "https://github.com/Vitor-S-G-C",
       icon: <FaGithub size={24} />,
       label: "GitHub",
-      color: "#ffffff",
+      color: "#334155",
     },
     {
       href: "https://www.linkedin.com/in/vitor-gamarano",
@@ -47,8 +47,8 @@ export default function RedesSociais() {
           sx={{
             borderRadius: 5,
             p: { xs: 2.5, md: 3 },
-            background: "linear-gradient(135deg, rgba(9, 18, 37, 0.96), rgba(7, 12, 26, 0.96))",
-            border: "1px solid rgba(93, 145, 255, 0.12)",
+            background: "var(--card-bg)",
+            border: "1px solid var(--card-border)",
           }}
         >
           <Typography sx={{ color: "var(--text-main)", fontWeight: 800, fontFamily: "var(--font-display)", fontSize: "1.4rem" }}>
@@ -63,8 +63,8 @@ export default function RedesSociais() {
           sx={{
             borderRadius: 5,
             p: { xs: 2.5, md: 3 },
-            background: "rgba(7, 13, 28, 0.88)",
-            border: "1px solid rgba(93, 145, 255, 0.12)",
+            background: "var(--card-bg)",
+            border: "1px solid var(--card-border)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -85,9 +85,9 @@ export default function RedesSociais() {
                 borderRadius: "50%",
                 display: "grid",
                 placeItems: "center",
-                bgcolor: "rgba(255,255,255,0.04)",
-                color: "#d9d9d9",
-                border: "1px solid rgba(93, 145, 255, 0.12)",
+                bgcolor: "var(--chip-bg)",
+                color: "var(--text-muted)",
+                border: "1px solid var(--card-border)",
                 transition: "transform 0.2s ease, color 0.2s ease, border-color 0.2s ease",
                 "&:hover": {
                   color: contato.color,
