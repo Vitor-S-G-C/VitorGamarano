@@ -1,4 +1,4 @@
-import { Box, Typography, Chip } from "@mui/material";
+import { Box, Tooltip, Typography } from "@mui/material";
 import LaunchRoundedIcon from "@mui/icons-material/LaunchRounded";
 import { FaAndroid } from "react-icons/fa";
 import { imgData } from "../../componentes/Componentes";
@@ -24,12 +24,8 @@ export default function Tecnologias() {
   return (
     <Box
       sx={{
-        background: "var(--panel-bg)",
-        border: "1px solid var(--panel-border)",
-        borderRadius: 6,
-        px: { xs: 2, md: 3 },
-        py: { xs: 2.5, md: 3 },
-        boxShadow: "var(--card-shadow)",
+        py: { xs: 1, md: 2 },
+        borderTop: "1px solid var(--panel-border)",
       }}
     >
       <Box
@@ -73,27 +69,17 @@ export default function Tecnologias() {
         <Typography sx={{ color: "var(--text-main)", fontWeight: 700, mb: 1.1, fontSize: "0.95rem" }}>
           {t("tecnologias.current")}
         </Typography>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: { xs: 2.5, md: 3.5 }, mt: 2 }}>
           {stackAtual.map((tech) => {
             const Icon = tech.icon;
 
-            return (
-              <Chip
-                key={`atual-${tech.name}`}
-                icon={Icon ? <Icon /> : undefined}
-                label={tech.name}
-                sx={{
-                  height: 38,
-                  borderRadius: "999px",
-                  color: "var(--text-main)",
-                  bgcolor: "var(--chip-bg)",
-                  border: "1px solid var(--card-border)",
-                  "& .MuiChip-icon": {
-                    color: tech.tema || "var(--brand)",
-                  },
-                }}
-              />
-            );
+            return Icon ? (
+              <Tooltip key={`atual-${tech.name}`} title={tech.name} arrow>
+                <Box component="span" role="img" aria-label={tech.name} sx={{ display: "inline-flex", color: "#747a84", fontSize: 27, transition: "color 180ms ease, transform 180ms ease", "&:hover": { color: tech.tema || "var(--brand)", transform: "translateY(-3px)" } }}>
+                  <Icon />
+                </Box>
+              </Tooltip>
+            ) : null;
           })}
         </Box>
       </Box>

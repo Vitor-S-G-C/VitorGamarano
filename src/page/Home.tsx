@@ -23,17 +23,17 @@ const Home = () => {
       <Box
         sx={{
           minHeight: "100vh",
-          px: { xs: 2, md: 3 },
-          py: { xs: 2, md: 3 },
+          px: { xs: 2.5, md: 5 },
+          py: { xs: 4, md: 7 },
         }}
       >
         <Box
           sx={{
-            maxWidth: 1280,
+            maxWidth: 1160,
             mx: "auto",
             display: "flex",
             flexDirection: "column",
-            gap: 2.5,
+            gap: { xs: 8, md: 12 },
           }}
         >
           <section id="home">

@@ -57,16 +57,16 @@ export default function Navbar() {
         position: "sticky",
         top: 0,
         zIndex: 1200,
-        px: { xs: 1.5, md: 3 },
-        py: 1.25,
-        background: "rgba(255, 255, 255, 0.94)",
+        px: { xs: 2.5, md: 5 },
+        py: 1.5,
+        background: "rgba(248, 247, 243, 0.92)",
         backdropFilter: "blur(14px)",
         borderBottom: "1px solid var(--panel-border)",
       }}
     >
       <Box
         sx={{
-          maxWidth: 1280,
+          maxWidth: 1160,
           mx: "auto",
           display: "flex",
           alignItems: "center",

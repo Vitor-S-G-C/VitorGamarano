@@ -1,4 +1,5 @@
-import { Box, Chip, Typography } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from "@mui/material";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import {
   SiApachejmeter,
   SiBruno,
@@ -148,11 +149,8 @@ export default function Experiencia() {
     <Box
       id="experiencia"
       sx={{
-        background: "var(--panel-bg)",
-        border: "1px solid var(--panel-border)",
-        borderRadius: 3,
-        px: { xs: 2, md: 3 },
-        py: { xs: 2.5, md: 3 },
+        py: { xs: 1, md: 2 },
+        borderTop: "1px solid var(--panel-border)",
       }}
     >
       <Typography variant="h5" sx={{ color: "var(--text-main)", fontWeight: 800, mb: 0.7, fontFamily: "var(--font-display)" }}>
@@ -160,49 +158,72 @@ export default function Experiencia() {
       </Typography>
       <Typography sx={{ color: "var(--text-muted)", mb: 2.5 }}>{t("experiencia.subheading")}</Typography>
 
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" }, gap: 2 }}>
-        {experiencias.map((exp) => (
-          <Box
+      <Box>
+        {experiencias.map((exp, index) => (
+          <Accordion
             key={exp.empresa}
+            disableGutters
+            elevation={0}
+            aria-labelledby={`experiencia-${index}-titulo`}
             sx={{
-              p: { xs: 2.2, md: 2.8 },
-              bgcolor: "var(--card-bg)",
+              bgcolor: "transparent",
               color: "var(--text-main)",
-              height: "100%",
-              borderRadius: 2,
-              border: "1px solid var(--card-border)",
-              boxShadow: "var(--card-shadow)",
-              transition: "transform 0.2s ease, box-shadow 0.2s ease",
-              "&:hover": { transform: "translateY(-3px)", boxShadow: "0 12px 28px rgba(15, 23, 42, 0.1)" },
+              borderBottom: "1px solid var(--panel-border)",
+              "&::before": { display: "none" },
+              "&.Mui-expanded": { my: 0 },
             }}
           >
-            <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--text-main)", mb: 0.5 }}>{exp.titulo[language]}</Typography>
-            <Typography variant="body2" sx={{ color: "var(--text-muted)", mb: 0.5 }}>{exp.empresa}</Typography>
-            <Typography variant="caption" sx={{ color: "var(--brand)", fontWeight: 800 }}>{exp.periodo[language]}</Typography>
-            <Typography variant="body2" sx={{ color: "var(--text-muted)", mt: 2, mb: 2, lineHeight: 1.65 }}>{exp.descricao[language]}</Typography>
-            <Typography variant="subtitle2" sx={{ color: "var(--brand)", fontWeight: 800, mb: 1 }}>{t("experiencia.activitiesTitle")}</Typography>
-            <Box component="ul" sx={{ pl: 2, color: "var(--text-muted)", fontSize: "0.875rem", "& li": { mb: 0.6 } }}>
-              {exp.responsabilidades[language].map((item) => <li key={item}>{item}</li>)}
-            </Box>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mt: 2 }}>
-              {exp.tecnologias.map((tech) => (
-                <Chip
-                  key={tech.name}
-                  icon={<tech.icon />}
-                  label={tech.name}
-                  sx={{ bgcolor: "var(--chip-bg)", color: tech.cor, fontWeight: 700, fontSize: "0.75rem", border: "1px solid var(--card-border)" }}
-                />
-              ))}
-            </Box>
-          </Box>
+            <AccordionSummary
+              id={`experiencia-${index}-titulo`}
+              aria-controls={`experiencia-${index}-detalhes`}
+              expandIcon={<ExpandMoreRoundedIcon />}
+              sx={{
+                px: 0,
+                py: 1,
+                minHeight: 84,
+                "&.Mui-expanded": { minHeight: 84 },
+                "& .MuiAccordionSummary-content": { my: 1.5, alignItems: "center" },
+                "& .MuiAccordionSummary-content.Mui-expanded": { my: 1.5 },
+                "&:focus-visible": { outline: "2px solid var(--brand)", outlineOffset: -2 },
+              }}
+            >
+              <Box sx={{ flex: 1, pr: 2 }}>
+                <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--text-main)", fontSize: { xs: "1rem", sm: "1.15rem" } }}>
+                  {exp.titulo[language]}
+                </Typography>
+                <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 1.5, rowGap: 0.4, mt: 0.5 }}>
+                  <Typography variant="body2" sx={{ color: "var(--text-muted)" }}>{exp.empresa}</Typography>
+                  <Typography variant="caption" sx={{ color: "var(--brand)", fontWeight: 800 }}>{exp.periodo[language]}</Typography>
+                </Box>
+              </Box>
+            </AccordionSummary>
+            <AccordionDetails sx={{ px: 0, pt: 0, pb: { xs: 2.5, md: 3.5 } }}>
+              <Typography variant="body2" sx={{ color: "var(--text-muted)", mb: 2, lineHeight: 1.7 }}>
+                {exp.descricao[language]}
+              </Typography>
+              <Typography variant="subtitle2" sx={{ color: "var(--brand)", fontWeight: 800, mb: 1 }}>
+                {t("experiencia.activitiesTitle")}
+              </Typography>
+              <Box component="ul" sx={{ pl: 2, color: "var(--text-muted)", fontSize: "0.875rem", lineHeight: 1.7, "& li": { mb: 0.6 } }}>
+                {exp.responsabilidades[language].map((item) => <li key={item}>{item}</li>)}
+              </Box>
+              <Box sx={{ display: "flex", flexWrap: "wrap", mt: 2, color: "var(--text-muted)" }}>
+                {exp.tecnologias.map((tech, techIndex) => (
+                  <Typography key={tech.name} component="span" sx={{ fontSize: "0.78rem" }}>
+                    {tech.name}{techIndex < exp.tecnologias.length - 1 ? " · " : ""}
+                  </Typography>
+                ))}
+              </Box>
+            </AccordionDetails>
+          </Accordion>
         ))}
       </Box>
 
-      <Box sx={{ p: { xs: 2.2, md: 2.8 }, mt: 2, bgcolor: "var(--card-bg)", borderRadius: 2, border: "1px solid var(--card-border)" }}>
-        <Typography variant="h6" sx={{ fontWeight: 800, mb: 2, color: "var(--text-main)" }}>{t("experiencia.skillsTitle")}</Typography>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(5, 1fr)" }, gap: 1.5 }}>
+      <Box sx={{ mt: 5, pt: 3, borderTop: "1px solid var(--panel-border)" }}>
+        <Typography variant="h6" sx={{ fontWeight: 800, mb: 2.5, color: "var(--text-main)" }}>{t("experiencia.skillsTitle")}</Typography>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(5, 1fr)" }, columnGap: 2.5, rowGap: 2 }}>
           {categorias[language].map((categoria) => (
-            <Box key={categoria.title} sx={{ border: "1px solid var(--card-border)", borderRadius: 2, p: 1.7 }}>
+            <Box key={categoria.title} sx={{ borderTop: "1px solid var(--panel-border)", pt: 1.5 }}>
               <Typography variant="subtitle2" sx={{ color: "var(--brand)", fontWeight: 800, mb: 1 }}>{categoria.title}</Typography>
               {categoria.items.map((item) => <Typography key={item} variant="body2" sx={{ color: "var(--text-muted)", mb: 0.6 }}>{item}</Typography>)}
             </Box>

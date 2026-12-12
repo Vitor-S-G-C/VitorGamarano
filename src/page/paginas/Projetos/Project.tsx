@@ -1,4 +1,4 @@
-import { Box, Typography, Chip } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import LaunchRoundedIcon from "@mui/icons-material/LaunchRounded";
 import { ProjetosData } from "../../../componentes/Componentes";
 import { FaGithub } from "react-icons/fa";
@@ -21,11 +21,8 @@ export default function Projetos() {
     <Box
       id="projetos"
       sx={{
-        background: "var(--panel-bg)",
-        border: "1px solid var(--panel-border)",
-        borderRadius: 6,
-        px: { xs: 2, md: 3 },
-        py: { xs: 2.5, md: 3 },
+        py: { xs: 1, md: 2 },
+        borderTop: "1px solid var(--panel-border)",
       }}
     >
       <Box
@@ -71,44 +68,28 @@ export default function Projetos() {
             sx={{
               height: "100%",
               overflow: "hidden",
-              borderRadius: 5,
-              background: "var(--card-bg)",
-              border: "1px solid var(--card-border)",
-              boxShadow: "var(--card-shadow)",
+              borderRadius: 0,
             }}
           >
             <Box
               component="img"
               src={project.thumbnail}
               alt={project.name}
-              sx={{ width: "100%", height: 210, objectFit: "cover", display: "block" }}
+              sx={{ width: "100%", height: 220, objectFit: "cover", display: "block", borderRadius: 2.5, transition: "transform 220ms ease", "&:hover": { transform: "scale(1.015)" } }}
             />
-            <Box sx={{ p: 2.2 }}>
-              <Typography sx={{ color: "#62a3ff", fontWeight: 700, fontSize: "1.08rem" }}>
+            <Box sx={{ pt: 2 }}>
+              <Typography sx={{ color: "var(--text-main)", fontWeight: 700, fontSize: "1.08rem", fontFamily: "var(--font-display)" }}>
                 {project.name}
               </Typography>
               <Typography sx={{ color: "var(--text-muted)", mt: 1, minHeight: 72, lineHeight: 1.65, fontSize: "0.92rem" }}>
                 {project.description}
               </Typography>
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mt: 1.5 }}>
-                {project.techs?.slice(0, 4).map((tech) => {
-                  const Icon = tech.icon;
-
-                  return (
-                    <Chip
-                      key={`${project.name}-${tech.name}`}
-                      icon={Icon ? <Icon /> : undefined}
-                      label={tech.name}
-                      sx={{
-                        height: 28,
-                        color: "var(--text-main)",
-                        bgcolor: "var(--chip-bg)",
-                        border: "1px solid var(--card-border)",
-                        "& .MuiChip-icon": { color: tech.tema || "var(--brand)", fontSize: 16 },
-                      }}
-                    />
-                  );
-                })}
+              <Box sx={{ display: "flex", flexWrap: "wrap", mt: 1.5, color: "var(--text-muted)" }}>
+                {project.techs?.slice(0, 4).map((tech, index) => (
+                  <Typography key={`${project.name}-${tech.name}`} component="span" sx={{ fontSize: "0.76rem" }}>
+                    {tech.name}{index < Math.min(project.techs?.length ?? 0, 4) - 1 ? " · " : ""}
+                  </Typography>
+                ))}
               </Box>
               <Box sx={{ display: "flex", gap: 2, mt: 2, flexWrap: "wrap" }}>
                 <Box
